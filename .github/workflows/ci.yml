@@ -25,3 +25,20 @@ jobs:
 
       - name: Run the tests
         run: ./scripts/check.sh
+  container-smoke:
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Build the container image
+        run: docker build -t batch-calculator:ci .
+
+      - name: Run the container smoke test
+        run: python smoke-test/smoke_check.py

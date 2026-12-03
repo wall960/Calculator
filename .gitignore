@@ -10,3 +10,13 @@ venv/
 .DS_Store
 
 .pytest_cache/
+# Generated batch results
+data/*-results.csv
+smoke-test/actual.csv
+
+# Python test cache
+.pytest_cache/
+__pycache__/
+
+# macOS metadata
+.DS_Store
