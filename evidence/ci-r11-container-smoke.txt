@@ -1,0 +1,9 @@
+Run docker build -t batch-calculator:ci .
+
+#11 naming to docker.io/library/batch-calculator:ci done
+#11 DONE 0.1s
+
+Run python smoke-test/smoke_check.py
+
+Processed 4 records: 4 succeeded, 0 failed.
+Container smoke test passed.

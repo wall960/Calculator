@@ -57,10 +57,13 @@ commit attempt has no new commit hash; identify its base commit and changes.
 
 ## 5. Container checks in CI during development
 
-- Checked-out source commit and CI run: [hash, URL and saved file in evidence/]
-- Test gate, image build and smoke-test outcomes: [steps and results]
-- Smoke fixture and expected-output check: [paths and what is asserted]
-- Failure handling: [why failed tests stop the build and wrong output fails CI]
+- Checked-out source commit and CI run: Commit: f91c399deeb622b899fc49661f77aceaf10452f7. GitHub Actions run: https://github.com/wall960/Calculator/actions/runs/47081249650. Both the tests and container-smoke jobs completed successfully. Saved evidence: evidence/ci-r11-container-smoke.pdf and evidence/ci-r11-container-smoke.txt.
+
+- Test gate, image build and smoke-test outcomes: The container-smoke job depends on the tests job through needs: tests. This ensures the container job only runs after the test suite succeeds. CI builds the image from the checked-out source using the explicit tag batch-calculator:ci, then executes the smoke-test script against that image. Both CI jobs passed.
+
+- Smoke fixture and expected-output check: The smoke test uses smoke-test/input.csv as its input and compares the generated output against smoke-test/expected.csv. The script checks the CSV headers, number of rows, row numbers, statuses, error codes and numerical results. The generated output is written to smoke-test/actual.csv.
+
+- Failure handling: If the tests job fails, GitHub Actions skips the dependent container-smoke job, preventing the image build from running. The smoke-test script also uses subprocess.run(..., check=True) to detect a failed container execution. Since the supplied batch runner can return exit status zero even when individual records fail, the script independently compares the generated CSV against the expected output. A mismatch raises an assertion error and causes the smoke-test step to fail. I also tested this locally using Podman by deliberately changing an expected result from 20 to 999. The smoke check detected the incorrect result and failed, demonstrating that incorrect container output is caught.
 
 ## 6. Reproduction notes
 
