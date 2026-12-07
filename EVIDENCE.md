@@ -18,13 +18,10 @@ submit the final CI run as a separate PDF or screenshot.
 
 - Starting commit: 588fb96ed012ecb5a1525c9da39634efbce4b0ff
 - Reused lab files, tests and examples: My original calculator.py and test_calculator.py are my own work. The coursework supplied files reused are batch_calculator.py, batch_runner.py, the CSV data and expected output examples, the supplied evidence and submission templates.
-- Feature branch and PR: calculator-extension[add the pull request URL and saved PDF screenshot in evidence]
+- Feature branch and PR: calculator-extension. URL: https://github.com/wall960/Calculator/pull/5. PDF screenshot located in evidence/pr-5.pdf
 - Self-review: I checked that the original calculator was preserved, and the new batch processing implementation was added. I also checked that the initial test and CI workflow were included and the supplied runner and CSV fixtures were present.  I also modified .github/workflows/ci.yml so pushes to calculator-extension also trigger the workflow.
 
 ## 2. Test failure, diagnosis and fix
-
-Plan this before fixing the chosen missing requirement or defect. An initially
-missing feature is acceptable; retain the test in the final suite.
 
 - Requirement and retained test: R5, test_batch_calculator.py function test_batch_addition
 - Expected result and actual failure: The test calls process_calculation("add", "4", "6") and expects ("OK", 10, ""). Instead, the function raised NotImplementedError because its implementation had not yet been completed.
@@ -43,9 +40,6 @@ missing feature is acceptable; retain the test in the final suite.
 - Blocked commit attempt: Base commit: ad987cd. Temporary test: test_precommit_demo.py. Test function: test_precommit_blocks_commit. Passings tests: 28. Failing tests: 1. Commit result: Rejected. Saved evidence: evidence/precommit-blocked.txt. Git's HEAD remained at ad987cd after the failed attempt. test_precommit_demo.py remained staged after the failed commit.
 - Permitted commit after the fix: Temporary failing test: Removed. Test suite: 28 passed, 0 failed. Commit message: Add version-controlled pre-commit hook. Short commit hash: 6b933bf. Saved evidence: evidence/precommit-allowed.txt. Git executed the hook, the tests passed, and the commit was permitted.
 - Hook limitations and independent CI checks: It is a local installation, meaning the hook isnt automatically activated by cloning. Each developer must configure core.hooksPath. Hooks can also be bypassed as Git allows a user to use git -c core.hooksPath=/dev/null commit. Github actions independently runs the test script when the configured push or pull requests occur. Therefore, even if a developer doesnt install or bypasses the local hook, the CI workflow still provides a separate quality gate.
-
-The hook may use the same failure case as section 2 or another case. A blocked
-commit attempt has no new commit hash; identify its base commit and changes.
 
 ## 4. Native and container batch runs
 
