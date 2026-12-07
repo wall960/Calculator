@@ -71,11 +71,10 @@ commit attempt has no new commit hash; identify its base commit and changes.
 
 ## 6. Reproduction notes
 
-- Checkout tested during development: [commit]
-- Documented setup and commands tried: [README reference]
-- Outcome and any limitations: [your results]
+- Checkout tested during development: Fresh clone of the calculator-extension branch at commit 08780385312be712539dea3662851ccce0699188. The repository was cloned independently on macOS and the university Linux virtual machine.
 
-The final fresh checkout must test the declared release commit. Record its
-outcome in `SUBMISSION.txt` after the documentation is committed, CI passes
-and the final commit is tagged. Do not create another commit just to insert
-that commit's own hash or CI-run URL into this file.
+- Documented setup and commands tried: Followed the README setup instructions. On macOS, installed the development dependencies using python3 -m pip install -r requirements-dev.txt, ran ./scripts/check.sh, executed the normal and mixed native batch commands, and configured the local Git hook using git config core.hooksPath .githooks. On the Linux VM, built the container using podman build -t batch-calculator:1.0 . and executed both documented container batch commands using the mounted data/ directory.
+
+- Outcome and any limitations: The fresh macOS checkout completed the setup successfully and all 28 automated tests passed. Both native batch runs produced the expected results: the normal batch processed 6 records successfully, while the mixed batch processed 8 records with 4 successes and 4 calculation errors. The Git hook was configured successfully and its executable permission was confirmed. On the Linux VM, the fresh checkout successfully built the batch-calculator:1.0 image using Podman 4.9.3. Both normal and mixed container batches completed successfully and produced the expected results. The reproduction used macOS with Python 3.15.2 and the university Linux VM with Podman 4.9.3.
+
+The final fresh checkout must test the declared release commit. Record its outcome in `SUBMISSION.txt` after the documentation is committed, CI passes and the final commit is tagged. Do not create another commit just to insert that commit's own hash or CI-run URL into this file.
