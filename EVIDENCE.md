@@ -49,11 +49,15 @@ commit attempt has no new commit hash; identify its base commit and changes.
 
 ## 4. Native and container batch runs
 
-- Native normal/mixed runs: [commands and saved output/diagnostic paths]
-- Container build/run commands and image tag: [README reference or commands]
-- Input/output transfer: [how files enter and leave the container]
-- Mixed-run interpretation: [summary, one error and later successful records]
-- Python version and Docker environment: [what you used]
+- Native normal/mixed runs: Both batches were executed from the repository root on macOS using Python 3.15.2. The normal command was python3 batch_runner.py data/normal.csv data/normal-results.csv, which processed 6 records: 6 succeeded, 0 failed. The mixed command was python3 batch_runner.py data/mixed.csv data/mixed-results.csv, which processed 8 records: 4 succeeded, 4 failed. The mixed batch reported DIVISION_BY_ZERO on row 2, UNKNOWN_OPERATION on row 4 and INVALID_NUMBER on rows 5 and 8. The runner completed processing both batches. Saved evidence: evidence/r10-native-normal.txt and evidence/r10-native-mixed.txt.
+
+- Container build/run commands and image tag: The image was built on the Linux VM using podman build -t batch-calculator:1.0 .. The normal container command was podman run --rm -v "$PWD/data:/data" batch-calculator:1.0 /data/normal.csv /data/normal-results.csv. The mixed container command used /data/mixed.csv and /data/mixed-results.csv as its input and output paths. The image built successfully, and both container runs produced the expected summaries. Saved evidence: evidence/r10-container-build.txt, evidence/r10-container-normal.txt and evidence/r10-container-mixed.txt.
+
+- Input/output transfer: The Podman volume mount -v "$PWD/data:/data" makes the host's data/ directory accessible inside the container at /data. The container reads the input CSV from this mounted directory and writes the generated output CSV back into the same directory. This allows the output files to remain accessible on the host after the container exits.
+
+- Mixed-run interpretation: Both native and container mixed runs processed all 8 records, with 4 successful calculations and 4 calculation errors. The errors were division by zero on row 2, an unknown operation on row 4, and invalid numbers on rows 5 and 8. Processing continued after individual errors, allowing the remaining records to be processed. The batch runner completed the mixed batch despite the four record-level errors. These errors are represented in the output CSV rather than treating the completed batch as a failed execution.
+
+- Python version and container environment: Native execution used Python 3.15.2 on macOS. Container building and execution used Podman 4.9.3 on the Linux VM. The Dockerfile uses the python:3.11-slim base image, so the container runs Python 3.11.
 
 ## 5. Container checks in CI during development
 
